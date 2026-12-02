@@ -10,6 +10,17 @@ const cotacoes = async (req, res) => {
   }
 };
 
+const recomendacoes = async (req, res) => {
+  try {
+    const moeda = req.query.moeda || 'USD';
+    const dados = await simulacaoService.obterRecomendacoesViagem(moeda);
+    return res.status(200).json(dados);
+  } catch (error) {
+    console.error('Erro ao buscar recomendações de viagem:', error);
+    return res.status(502).json({ error: 'Erro ao consultar recomendações de viagem' });
+  }
+};
+
 const criar = async (req, res) => {
   try {
     const { descricao, moeda, valor_estrangeiro } = req.body;
@@ -28,7 +39,9 @@ const criar = async (req, res) => {
     return res.status(201).json(simulacao);
   } catch (error) {
     if (error.message === 'MOEDA_INVALIDA') {
-      return res.status(400).json({ error: 'Moeda inválida. Use USD, EUR ou BTC' });
+      return res.status(400).json({
+        error: 'Moeda inválida. Use USD, EUR, BTC, CAD, JPY, GBP, AUD, CHF, CNY, SEK ou NZD',
+      });
     }
     console.error('Erro ao criar simulação:', error);
     return res.status(500).json({ error: 'Erro ao salvar simulação' });
@@ -58,4 +71,4 @@ const excluir = async (req, res) => {
   }
 };
 
-module.exports = { cotacoes, criar, listar, excluir };
+module.exports = { cotacoes, recomendacoes, criar, listar, excluir };

@@ -135,7 +135,7 @@ router.put('/usuarios/perfil', autenticar, (req, res, next) => {
  * @swagger
  * /cotacoes:
  *   get:
- *     summary: Retorna as cotações atuais de USD, EUR e BTC via AwesomeAPI
+ *     summary: Retorna as cotações atuais de USD, EUR, BTC, CAD, JPY, GBP, AUD, CHF, CNY, SEK e NZD via AwesomeAPI
  *     tags: [Câmbio]
  *     security:
  *       - bearerAuth: []
@@ -144,6 +144,27 @@ router.put('/usuarios/perfil', autenticar, (req, res, next) => {
  *         description: Cotações atuais em Reais (BRL)
  */
 router.get('/cotacoes', autenticar, simulacaoController.cotacoes);
+
+/**
+ * @swagger
+ * /recomendacoes-viagem:
+ *   get:
+ *     summary: Retorna recomendações de destinos internacionais baseadas na moeda selecionada
+ *     tags: [Viagens]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: moeda
+ *         schema:
+ *           type: string
+ *           enum: [USD, EUR, BTC, CAD, JPY, GBP, AUD, CHF, CNY, SEK, NZD]
+ *         description: Sigla da moeda para filtrar destinos sugeridos
+ *     responses:
+ *       200:
+ *         description: Lista de destinos turísticos recomendados
+ */
+router.get('/recomendacoes-viagem', autenticar, simulacaoController.recomendacoes);
 
 /**
  * @swagger
@@ -180,7 +201,7 @@ router.get('/simulacoes', autenticar, simulacaoController.listar);
  *                 example: Viagem para Orlando
  *               moeda:
  *                 type: string
- *                 enum: [USD, EUR, BTC]
+ *                 enum: [USD, EUR, BTC, CAD, JPY, GBP, AUD, CHF, CNY, SEK, NZD]
  *                 example: USD
  *               valor_estrangeiro:
  *                 type: number
