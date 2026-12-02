@@ -1,0 +1,42 @@
+:root,
+[data-bs-theme="light"] {
+  --bs-primary: #f25c3b;
+  --bs-primary-rgb: 242, 92, 59;
+  --bs-link-color: #f25c3b;
+  --bs-link-color-rgb: 242, 92, 59;
+  --bs-link-hover-color: #d94828;
+  --bs-link-hover-color-rgb: 217, 72, 40;
+}
+
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #f25c3b;
+  --bs-btn-border-color: #f25c3b;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #df4b2b;
+  --bs-btn-hover-border-color: #d9330d;
+  --bs-btn-focus-shadow-rgb: 242, 92, 59;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #d9330d;
+  --bs-btn-active-border-color: #c83e20;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #f25c3b;
+  --bs-btn-disabled-border-color: #f25c3b;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #f25c3b;
+  --bs-btn-border-color: #f25c3b;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #f25c3b;
+  --bs-btn-hover-border-color: #f25c3b;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #d9330d;
+  --bs-btn-active-border-color: #d9330d;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #f79b86;
+  box-shadow: 0 0 0 0.25rem rgba(242, 92, 59, 0.25);
+}

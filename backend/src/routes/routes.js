@@ -2,8 +2,68 @@ const express = require('express');
 const authController = require('../controllers/authController');
 const simulacaoController = require('../controllers/simulacaoController');
 const { autenticar } = require('../middlewares/authMiddleware');
+const upload = require('../middlewares/uploadMiddleware');
 
 const router = express.Router();
+
+/**
+ * @swagger
+ * /auth/register:
+ *   post:
+ *     summary: Cadastra um novo usuário com nome, e-mail e senha
+ *     tags: [Autenticação]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [nome, email, senha]
+ *             properties:
+ *               nome:
+ *                 type: string
+ *                 example: Leonardo Martins
+ *               email:
+ *                 type: string
+ *                 example: leonardo@email.com
+ *               senha:
+ *                 type: string
+ *                 example: "123456"
+ *     responses:
+ *       201:
+ *         description: Usuário criado com sucesso (retorna token JWT e dados do usuário)
+ *       409:
+ *         description: E-mail já cadastrado
+ */
+router.post('/auth/register', authController.registrar);
+
+/**
+ * @swagger
+ * /auth/login:
+ *   post:
+ *     summary: Autentica um usuário utilizando e-mail e senha
+ *     tags: [Autenticação]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [email, senha]
+ *             properties:
+ *               email:
+ *                 type: string
+ *                 example: leonardo@email.com
+ *               senha:
+ *                 type: string
+ *                 example: "123456"
+ *     responses:
+ *       200:
+ *         description: Login realizado com sucesso (retorna token JWT e dados do usuário)
+ *       401:
+ *         description: E-mail ou senha inválidos
+ */
+router.post('/auth/login', authController.login);
 
 /**
  * @swagger
@@ -29,6 +89,47 @@ const router = express.Router();
  *         description: Token do Google inválido
  */
 router.post('/auth/google', authController.loginGoogle);
+
+/**
+ * @swagger
+ * /usuarios/perfil:
+ *   put:
+ *     summary: Atualiza o nome e/ou a foto de perfil do usuário autenticado
+ *     tags: [Usuário]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         multipart/form-data:
+ *           schema:
+ *             type: object
+ *             required: [nome]
+ *             properties:
+ *               nome:
+ *                 type: string
+ *                 example: Leonardo Martins Cezarino
+ *               foto:
+ *                 type: string
+ *                 format: binary
+ *     responses:
+ *       200:
+ *         description: Perfil atualizado com sucesso
+ *       400:
+ *         description: Dados ou formato de imagem inválidos
+ */
+router.put('/usuarios/perfil', autenticar, (req, res, next) => {
+  upload.single('foto')(req, res, (err) => {
+    if (err) {
+      const msg =
+        err.message === 'FORMATO_INVALIDO'
+          ? 'Formato inválido. Envie JPG, PNG, WEBP ou GIF.'
+          : 'A imagem deve ter no máximo 5 MB.';
+      return res.status(400).json({ error: msg });
+    }
+    return next();
+  });
+}, authController.atualizarPerfil);
 
 /**
  * @swagger

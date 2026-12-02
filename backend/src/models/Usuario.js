@@ -18,6 +18,10 @@ Usuario.init({
     allowNull: false,
     unique: true
   },
+  senha: {
+    type: DataTypes.STRING,
+    allowNull: true
+  },
   google_id: {
     type: DataTypes.STRING,
     allowNull: true,
